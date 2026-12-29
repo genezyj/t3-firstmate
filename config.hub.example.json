@@ -1,0 +1,61 @@
+{
+  "machine": "hub",
+  "t3_bin": "~/.t3/bin/t3",
+  "git_bin": "/usr/bin/git",
+  "gh_bin": "/opt/homebrew/bin/gh",
+  "t3_state_db": "~/.t3/userdata/statev2.sqlite",
+  "rules_dir": "~/t3-coordinator",
+  "coordinator_thread": "<first mate threadId>",
+  "standby_thread": "<standby threadId>",
+  "workshop_threads": ["<workshop threadId>"],
+  "quiet_threads": [],
+  "exclude_projects": ["<projectId of the standby's project>"],
+  "remote_relay_thread": null,
+  "tick_s": 30,
+  "wake_resend_s": 300,
+  "wake_escalate_s": 900,
+  "daily_wake_soft_cap": 80,
+  "owner_watching_s": 600,
+  "stuck_after_s": 1800,
+  "disk_low_gb": 30,
+  "case_open_warn_h": 12,
+  "trace_keep_days": 30,
+  "roles": [
+    {
+      "name": "Daily report",
+      "enabled": false,
+      "thread": "<role threadId>",
+      "at": "09:00",
+      "weekdays": [1, 2, 3, 4, 5],
+      "grace_s": 7200,
+      "message": "[daily report {date}] Period: {since} to {until}, both days included. Read your charter AGENTS.md and notes.md first, then do what the charter says. Start your last message with the \"Result:\" block.",
+      "conclusion_block": true,
+      "conclusion_chars": 3000
+    },
+    {
+      "name": "Worktree Clean-up worker",
+      "kind": "gc",
+      "thread": "<cleanup worker threadId>",
+      "message": "[worktree cleanup {date}] {n} worktrees can be cleaned:\n{list}\nRead your charter AGENTS.md first, then run ~/.t3-firstmate/bin/firstmate gc --apply and report as the charter says. Start your last message with the \"Result:\" block.",
+      "conclusion_block": true,
+      "conclusion_chars": 2000
+    }
+  ],
+  "gc_enabled": false,
+  "gc_every_s": 10800,
+  "gc_idle_min": 120,
+  "gc_bound_idle_h": 24,
+  "gc_bound_requires_settled": false,
+  "gc_scan_roots": [],
+  "gc_exclude_paths": [],
+  "gc_discardable_extra": [],
+  "gc_auto_unlock": {
+    "enabled": false,
+    "dead_pid_idle_h": 0,
+    "no_pid_idle_h": 72,
+    "patterns": []
+  },
+  "gc_orphans": false,
+  "gc_orphan_containers": [],
+  "gc_orphan_idle_h": 24
+}

@@ -1,0 +1,47 @@
+{
+  "machine": "remote",
+  "t3_bin": "~/.t3/bin/t3",
+  "git_bin": "/usr/bin/git",
+  "gh_bin": "/opt/homebrew/bin/gh",
+  "t3_state_db": "~/.t3/userdata/statev2.sqlite",
+  "rules_dir": null,
+  "coordinator_thread": null,
+  "standby_thread": null,
+  "workshop_threads": [],
+  "quiet_threads": [],
+  "exclude_projects": ["<projectId of the relay's project>"],
+  "event_prefix": "B",
+  "relay": {
+    "thread": "<relay threadId on this machine>",
+    "target_environment": "<environmentId of the hub>",
+    "target_thread": "<first mate threadId on the hub>",
+    "self_environment": "<environmentId of this machine>",
+    "retry_s": [120, 300, 900, 1800]
+  },
+  "relay_timeout_s": 600,
+  "relay_aside_flush_s": 14400,
+  "relay_max_chars": 6000,
+  "tick_s": 30,
+  "roles": [
+    {
+      "name": "Worktree Clean-up worker (remote)",
+      "kind": "gc",
+      "thread": "<cleanup worker threadId>",
+      "scan_via_worker": true,
+      "quiet_if": "Result: nothing to clean",
+      "scan_message": "[worktree scan {date}] Read your charter AGENTS.md first, then run ~/.t3-firstmate/bin/firstmate gc --worker. If nothing was deleted, your last message is the single line \"Result: nothing to clean\"; otherwise report as the charter says.",
+      "message": "[worktree cleanup {date}] {n} worktrees can be cleaned:\n{list}\nRead your charter AGENTS.md first, then run ~/.t3-firstmate/bin/firstmate gc --apply and report as the charter says. Start your last message with the \"Result:\" block.",
+      "conclusion_block": true,
+      "conclusion_chars": 2000
+    }
+  ],
+  "gc_enabled": false,
+  "gc_every_s": 10800,
+  "gc_idle_min": 120,
+  "gc_bound_idle_h": 24,
+  "gc_scan_roots": [],
+  "gc_exclude_paths": [],
+  "gc_discardable_extra": [],
+  "gc_auto_unlock": { "enabled": false },
+  "gc_orphans": false
+}
